@@ -1,0 +1,204 @@
+=== Question 5.a - Initialization ===
+Seed: 42
+Device: cuda
+GPU: NVIDIA L4
+Prompt: The future of artificial intelligence is
+Prompt tokens: 6
+
+=== Question 5.b - Greedy decoding ===
+
+Run 1
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 0.4592 s
+------------------------------------------------------------
+
+Run 2
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 0.1923 s
+------------------------------------------------------------
+
+Run 3
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 0.1915 s
+------------------------------------------------------------
+
+All three generations identical: True
+
+=== Question 5.c - Sampling ===
+
+Seed: 1
+Temperature: 0.7
+Top-k: 50
+Top-p: 0.95
+Generated text: The future of artificial intelligence is uncertain and it's important to keep in mind that AI may not always be the best solution for the human race.
+
+The question is, what happens when you have more and more of the "better" AI that
+Total tokens: 50
+Generation time: 0.2882 s
+------------------------------------------------------------
+
+Seed: 2
+Temperature: 0.7
+Top-k: 50
+Top-p: 0.95
+Generated text: The future of artificial intelligence is being determined, but not yet determined in a way that is directly tied to human intelligence.
+
+A new paper by Stanford University's Computer Science and Artificial Intelligence Laboratory (CSAI) and IBM Watson's DeepMind team
+Total tokens: 50
+Generation time: 0.2049 s
+------------------------------------------------------------
+
+Seed: 3
+Temperature: 0.7
+Top-k: 50
+Top-p: 0.95
+Generated text: The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
+Total tokens: 50
+Generation time: 0.2045 s
+------------------------------------------------------------
+
+Seed: 4
+Temperature: 0.7
+Top-k: 50
+Top-p: 0.95
+Generated text: The future of artificial intelligence is still in its early days, but AI has already figured out how to do the same thing to humans. For example, we can create intelligent robots that can read the human heart.
+
+But there are still a lot
+Total tokens: 50
+Generation time: 0.2036 s
+------------------------------------------------------------
+
+Seed: 5
+Temperature: 0.7
+Top-k: 50
+Top-p: 0.95
+Generated text: The future of artificial intelligence is going to depend on how much information is available and how long it will take for humans to learn to think about it.
+
+"We're seeing a lot more of it in the next few years," said Mark Zuckerberg
+Total tokens: 50
+Generation time: 0.2039 s
+------------------------------------------------------------
+
+=== Sampling summary ===
+Number of generations: 5
+Number of distinct generations: 5
+
+=== Question 5.d - Repetition penalty ===
+
+Seed: 3
+Repetition penalty: 1.0
+Generated text: The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
+Total tokens: 50
+Generation time: 0.2044 s
+------------------------------------------------------------
+
+Seed: 3
+Repetition penalty: 2.0
+Generated text: The future of artificial intelligence is not certain until it becomes a reality. The problem lies in the ability to solve problems that cannot be solved by computers alone, as well - which means we need more and better machines on our hands for things like data processing
+Total tokens: 50
+Generation time: 0.2405 s
+------------------------------------------------------------
+
+=== Question 5.e - Temperature comparison ===
+
+Seed: 3
+Temperature: 0.1
+Generated text: The future of artificial intelligence is uncertain, but it is a promising one.
+
+"We're going to see a lot of new things coming out of the AI revolution," said Michael S. Schmidt, a professor of computer science at the University of
+Total tokens: 50
+Generation time: 0.2024 s
+------------------------------------------------------------
+
+Seed: 3
+Temperature: 0.7
+Generated text: The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
+Total tokens: 50
+Generation time: 0.2016 s
+------------------------------------------------------------
+
+Seed: 3
+Temperature: 2.0
+Generated text: The future of artificial intelligence is very real", says the mathematician. But, when it is combined with machine-learning machine interaction, that "will be much too much - it isn't the technology for which machines and intelligent robots come from; those tools
+Total tokens: 50
+Generation time: 0.2007 s
+------------------------------------------------------------
+
+=== Questions 5.f and 5.g - Beam Search ===
+
+=== Number of beams: 1 ===
+Run 1: 0.1906 s
+Run 2: 0.1916 s
+Run 3: 0.1933 s
+
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Mean generation time: 0.1918 s
+Standard deviation: 0.0014 s
+Identical generations: True
+
+=== Number of beams: 5 ===
+Run 1: 0.2226 s
+Run 2: 0.2226 s
+Run 3: 0.2227 s
+
+Generated text: The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of
+Total tokens: 50
+Mean generation time: 0.2226 s
+Standard deviation: 0.0001 s
+Identical generations: True
+
+=== Number of beams: 10 ===
+Run 1: 0.2297 s
+Run 2: 0.2295 s
+Run 3: 0.2292 s
+
+Generated text: The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of
+Total tokens: 50
+Mean generation time: 0.2295 s
+Standard deviation: 0.0002 s
+Identical generations: True
+
+=== Number of beams: 20 ===
+Run 1: 0.2369 s
+Run 2: 0.2365 s
+Run 3: 0.2365 s
+
+Generated text: The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
+
+The future of artificial intelligence is in the hands of
+Total tokens: 50
+Mean generation time: 0.2366 s
+Standard deviation: 0.0003 s
+Identical generations: True
+
+=== Beam Search performance summary ===
+ Beams   Tokens    Mean time (s)      Std (s)     Slowdown
+--------------------------------------------------------------
+     1       50           0.1918       0.0014        1.00x
+     5       50           0.2226       0.0001        1.16x
+    10       50           0.2295       0.0002        1.20x
+    20       50           0.2366       0.0003        1.23x
+
+=== End of Exercise 5 ===

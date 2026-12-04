@@ -1,0 +1,5 @@
+=== Question 2.a - Tokenization ===
+Original sentence: Artificial intelligence is metamorphosing the world!
+Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġmet', 'amorph', 'osing', 'Ġthe', 'Ġworld', '!']
+Number of tokens: 10
+Vocabulary size: 50257

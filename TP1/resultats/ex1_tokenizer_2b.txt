@@ -1,0 +1,25 @@
+=== Question 2.a - Tokenization ===
+Original sentence: Artificial intelligence is metamorphosing the world!
+Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġmet', 'amorph', 'osing', 'Ġthe', 'Ġworld', '!']
+Number of tokens: 10
+Vocabulary size: 50257
+
+=== Question 2.b - Token IDs ===
+Token IDs: [8001, 9542, 4430, 318, 1138, 37670, 2752, 262, 995, 0]
+
+Token details:
+Token: Art             ID: 8001     Decoded: 'Art'
+Token: ificial         ID: 9542     Decoded: 'ificial'
+Token: Ġintelligence   ID: 4430     Decoded: ' intelligence'
+Token: Ġis             ID: 318      Decoded: ' is'
+Token: Ġmet            ID: 1138     Decoded: ' met'
+Token: amorph          ID: 37670    Decoded: 'amorph'
+Token: osing           ID: 2752     Decoded: 'osing'
+Token: Ġthe            ID: 262      Decoded: ' the'
+Token: Ġworld          ID: 995      Decoded: ' world'
+Token: !               ID: 0        Decoded: '!'
+
+Reconstructed sentence:
+Artificial intelligence is metamorphosing the world!
+
+Reconstruction successful: True

@@ -1,0 +1,33 @@
+=== Question 3.a - Positional embeddings ===
+
+Model configuration:
+Model: gpt2
+Shape position embeddings: torch.Size([1024, 768])
+n_embd: 768
+n_positions: 1024
+Vocabulary size: 50257
+Number of layers: 12
+Number of attention heads: 12
+
+Position embedding parameters: 786432
+Device: cpu
+
+First position embedding (first 10 values):
+tensor([-0.0188, -0.1974,  0.0040,  0.0113,  0.0638, -0.1050,  0.0369, -0.1680,
+        -0.0491, -0.0565])
+
+=== PCA - First 50 positions ===
+Original shape: (50, 768)
+Reduced shape: (50, 2)
+PCA 1 variance: 51.2715%
+PCA 2 variance: 34.0806%
+Total explained variance: 85.3520%
+Figure saved: /mnt/hdd/homes/mjomaa/CSC8614-Language-Models/TP1/positions_50.html
+
+=== PCA - First 200 positions ===
+Original shape: (200, 768)
+Reduced shape: (200, 2)
+PCA 1 variance: 53.4850%
+PCA 2 variance: 29.0663%
+Total explained variance: 82.5513%
+Figure saved: /mnt/hdd/homes/mjomaa/CSC8614-Language-Models/TP1/positions_200.html

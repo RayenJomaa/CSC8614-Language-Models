@@ -1,0 +1,21 @@
+=== Question 4.a - Conditional probabilities ===
+Device: cuda
+GPU: NVIDIA L4
+
+Original sentence: Artificial intelligence is fascinating.
+Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġfascinating', '.']
+Token IDs: [8001, 9542, 4430, 318, 13899, 13]
+Number of tokens: 6
+Logits shape: torch.Size([1, 6, 50257])
+
+Conditional probabilities:
+Position   Token                ID         Probability
+------------------------------------------------------------
+1          'ificial'            9542       1.919736e-05
+2          ' intelligence'      4430       1.504510e-01
+3          ' is'                318        1.954550e-01
+4          ' fascinating'       13899      6.504257e-04
+5          '.'                  13         1.773296e-01
+
+Probability distribution verification:
+Sum of probabilities: 1.0

@@ -1,0 +1,84 @@
+=== Question 4.a - Conditional probabilities ===
+Device: cuda
+GPU: NVIDIA L4
+
+Original sentence: Artificial intelligence is fascinating.
+Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġfascinating', '.']
+Token IDs: [8001, 9542, 4430, 318, 13899, 13]
+Number of tokens: 6
+Logits shape: torch.Size([1, 6, 50257])
+
+Conditional probabilities:
+Position   Token                ID         Probability
+------------------------------------------------------------
+1          'ificial'            9542       1.919736e-05
+2          ' intelligence'      4430       1.504510e-01
+3          ' is'                318        1.954550e-01
+4          ' fascinating'       13899      6.504257e-04
+5          '.'                  13         1.773296e-01
+
+Probability distribution verification:
+Sum of probabilities: 1.0
+
+=== Question 4.b - Log-probability and perplexity ===
+Token: 'ificial'            Log-probability: -10.860738
+Token: ' intelligence'      Log-probability: -1.894118
+Token: ' is'                Log-probability: -1.632425
+Token: ' fascinating'       Log-probability: -7.337883
+Token: '.'                  Log-probability: -1.729745
+
+Number of predicted tokens: 5
+Total log-probability: -23.454909
+Average negative log-probability: 4.690982
+Perplexity: 108.960106
+`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.
+Model loss: 4.690982
+Perplexity from model loss: 108.960111
+Verification successful: True
+
+=== Question 4.c - English sentence comparison ===
+
+Sentence: Artificial intelligence is fascinating.
+Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġfascinating', '.']
+Number of tokens: 6
+Log-probability: -23.454909
+Perplexity: 108.960106
+
+Sentence: Artificial fascinating intelligence is.
+Tokens: ['Art', 'ificial', 'Ġfascinating', 'Ġintelligence', 'Ġis', '.']
+Number of tokens: 6
+Log-probability: -42.164625
+Perplexity: 4595.923682
+
+=== Question 4.d - French sentence comparison ===
+Sentence: L'intelligence artificielle est fascinante.
+Tokens: ['L', "'", 'intelligence', 'Ġartific', 'iel', 'le', 'Ġest', 'Ġfasc', 'in', 'ante', '.']
+Number of tokens: 11
+Log-probability: -59.481446
+Perplexity: 383.041984
+
+=== Sentence comparison summary ===
+Sentence                 Tokens    Log-probability     Perplexity
+--------------------------------------------------------------------
+Correct English               6         -23.454909     108.960106
+Incorrect English             6         -42.164625    4595.923682
+French                       11         -59.481446     383.041984
+
+=== Question 4.e - Next-token predictions ===
+Prefix: Artificial intelligence is
+
+Rank   Token                     ID       Probability    
+------------------------------------------------------------
+1      ' a'                      257      1.204496e-01
+2      ' the'                    262      5.254029e-02
+3      ' not'                    407      4.323693e-02
+4      ' an'                     281      3.092221e-02
+5      ' now'                    783      2.061860e-02
+6      ' one'                    530      1.890468e-02
+7      ' also'                   635      1.880298e-02
+8      ' already'                1541     1.716163e-02
+9      ' becoming'               5033     1.606183e-02
+10     ' just'                   655      1.422098e-02
+
+Top-10 cumulative probability: 0.352920
+Total vocabulary probability: 1.000000

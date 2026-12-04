@@ -1,0 +1,34 @@
+=== Question 5.a - Initialization ===
+Seed: 42
+Device: cuda
+GPU: NVIDIA L4
+Prompt: The future of artificial intelligence is
+Prompt tokens: 6
+
+=== Question 5.b - Greedy decoding ===
+
+Run 1
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 2.9763 s
+------------------------------------------------------------
+
+Run 2
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 0.1940 s
+------------------------------------------------------------
+
+Run 3
+Generated text: The future of artificial intelligence is uncertain.
+
+"We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
+Total tokens: 50
+Generation time: 0.1938 s
+------------------------------------------------------------
+
+All three generations identical: True
