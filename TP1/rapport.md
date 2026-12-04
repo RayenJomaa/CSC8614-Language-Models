@@ -1,30 +1,30 @@
 # CSC8614
 ## TP1
 
-## Exercice 1
+## Exercise 1
 
-### 1.a. Organisation du dépôt
+### 1.a. Repository organization
 
-Le dossier TP1 contient quatre scripts Python correspondant
-aux différents exercices du TP :
+The TP1 folder contains four Python scripts corresponding
+to the different exercises in the lab:
 
-- ex1_tokenizer.py : tokenisation BPE.
-- ex2_positions.py : encodages positionnels et PCA.
-- ex3_probs.py : probabilités et perplexité.
-- ex4_generation.py : méthodes de génération.
-- requirements.txt : dépendances.
-- img/ : les captures d'écran.
-- rapport.md : rapport du TP.
+- ex1_tokenizer.py : BPE tokenization.
+- ex2_positions.py : positional embeddings and PCA.
+- ex3_probs.py : probabilities and perplexity.
+- ex4_generation.py : generation methods.
+- requirements.txt : dependencies.
+- img/ : screenshots.
+- rapport.md : lab report.
 
-### 1.b. Environnement expérimental
+### 1.b. Experimental environment
 
-Les expériences sont réalisées sur le cluster Arcadia
-de l'école avec Slurm.
+The experiments are conducted on the school's Arcadia
+cluster using Slurm.
 
 
-#### Configuration logicielle
+#### Software configuration
 
-| Composant | Version |
+| Component | Version |
 |---|---|
 | OS | Linux x86_64 |
 | Python | 3.10.22 |
@@ -35,34 +35,34 @@ de l'école avec Slurm.
 | NumPy | 1.26.4 |
 | Pandas | 2.2.3 |
 
-#### Configuration matérielle initiale
+#### Initial hardware configuration
 
-| Paramètre | Valeur |
+| Parameter | Value |
 |---|---|
 | Cluster | Arcadia |
-| Partition Slurm | gpu |
-| Compte | csc_8614 |
+| Slurm partition | gpu |
+| Account | csc_8614 |
 | GPU | NVIDIA L4 |
-| Mémoire GPU accessible | 22.04 GiB |
-| Pilote NVIDIA | 595.84 |
-| CUDA PyTorch | 12.4 |
-| CUDA disponible | True |
+| Available GPU memory | 22.04 GiB |
+| NVIDIA driver | 595.84 |
+| PyTorch CUDA | 12.4 |
+| CUDA available | True |
 
-#### Reproductibilité
+#### Reproducibility
 
-Le seed de référence est fixé à 42.
-Les expériences de sampling utiliseront également
-plusieurs seeds contrôlés.
+The reference seed is set to 42.
+The sampling experiments will also use several
+controlled random seeds.
 
-## Exercice 2
+## Exercise 2
 
-### 2.a. Tokenisation d'une phrase
+### 2.a. Sentence tokenization
 
-Phrase étudiée :
+Sentence under study:
 
 > Artificial intelligence is metamorphosing the world!
 
-Résultat de l'exécution :
+Execution result:
 
 ```text
 Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġmet', 'amorph', 'osing', 'Ġthe', 'Ġworld', '!']
@@ -70,82 +70,82 @@ Number of tokens: 10
 Vocabulary size: 50257
 ```
 
-Le symbole Ġ représente un espace précédant le fragment
-de texte dans la représentation interne du tokenizer GPT-2.
-Il permet de conserver l'information relative aux espaces
-lors de la tokenisation et de reconstruire le texte original
-lors du décodage. Il ne constitue pas un token spécial
-indépendant comme un token de fin de séquence.
+The symbol Ġ represents a space preceding a text fragment
+in the internal representation of the GPT-2 tokenizer.
+It preserves whitespace information during tokenization
+and allows the original text to be reconstructed during
+decoding. It is not a standalone special token, unlike
+an end-of-sequence token.
 
-![Exécution de la tokenisation GPT-2](img/tokenizer_2a.png)
+![GPT-2 tokenization output](img/tokenizer_2a.png)
 
 
-### 2.b. Identifiants des tokens
+### 2.b. Token IDs
 
-Les identifiants obtenus après encodage sont :
+The token IDs obtained after encoding are:
 
 ```text
 [8001, 9542, 4430, 318, 1138, 37670, 2752, 262, 995, 0]
 ```
 
-| Token | ID | Décodage | Remarque |
+| Token | ID | Decoding | Comment |
 |---|---:|---|---|
-| Art | 8001 | 'Art' | Début du mot |
-| ificial | 9542 | 'ificial' | Suite du mot |
-| Ġintelligence | 4430 | ' intelligence' | Espace initial |
-| Ġis | 318 | ' is' | Espace initial |
-| Ġmet | 1138 | ' met' | Début du mot avec espace |
-| amorph | 37670 | 'amorph' | Fragment intermédiaire |
-| osing | 2752 | 'osing' | Fin du mot |
-| Ġthe | 262 | ' the' | Article avec espace |
-| Ġworld | 995 | ' world' | Mot avec espace |
-| ! | 0 | '!' | Ponctuation |
+| Art | 8001 | 'Art' | Beginning of the word |
+| ificial | 9542 | 'ificial' | Continuation of the word |
+| Ġintelligence | 4430 | ' intelligence' | Leading space |
+| Ġis | 318 | ' is' | Leading space |
+| Ġmet | 1138 | ' met' | Beginning of the word with a leading space |
+| amorph | 37670 | 'amorph' | Intermediate fragment |
+| osing | 2752 | 'osing' | End of the word |
+| Ġthe | 262 | ' the' | Article with a leading space |
+| Ġworld | 995 | ' world' | Word with a leading space |
+| ! | 0 | '!' | Punctuation |
 
-Un token est une unité textuelle issue de la tokenisation.
-Un token ID est l'identifiant entier associé à cette unité
-dans le vocabulaire du modèle. Cet identifiant permet
-notamment de retrouver son vecteur d'embedding.
+A token is a unit of text produced by tokenization.
+A token ID is the integer identifier associated with this
+unit in the model's vocabulary. This identifier can be
+used, in particular, to retrieve its embedding vector.
 
-Le décodage de l'ensemble des identifiants permet de
-reconstruire exactement la phrase originale.
+Decoding the complete sequence of token IDs reconstructs
+the original sentence exactly.
 
 ```text
 Reconstruction successful: True
 ```
 
 
-### 2.c. Observations sur la tokenisation BPE
+### 2.c. Observations on BPE tokenization
 
-- Les mots fréquents comme intelligence, is, the et world
-  sont représentés par un seul token dans cette phrase.
+- Frequent words such as intelligence, is, the, and world
+  are represented by a single token in this sentence.
 
-- Le mot Artificial est décomposé en deux fragments :
-  Art et ificial.
+- The word Artificial is split into two fragments:
+  Art and ificial.
 
-- Le mot metamorphosing est décomposé en trois fragments :
-  Ġmet, amorph et osing. Le BPE permet ainsi de représenter
-  des mots complexes en réutilisant des sous-mots connus.
+- The word metamorphosing is split into three fragments:
+  Ġmet, amorph, and osing. BPE can therefore represent
+  complex words by reusing known subwords.
 
-- Le point d'exclamation est traité comme un token
-  indépendant, dont l'identifiant est 0.
+- The exclamation mark is treated as a standalone token
+  with an ID of 0.
 
-- Les espaces sont conservés grâce au préfixe Ġ.
-  Ils participent donc à la représentation du texte.
+- Spaces are preserved through the Ġ prefix.
+  They therefore contribute to the representation of text.
 
-Ces observations illustrent le principe du BPE, qui repose
-sur la fusion de fragments fréquents dans le corpus
-d'apprentissage. Cette approche constitue un compromis
-entre une tokenisation par caractère et par mot, tout en
-limitant la taille du vocabulaire.
+These observations illustrate the principle of BPE, which
+relies on merging frequent fragments in the training corpus.
+This approach provides a compromise between character-level
+and word-level tokenization while limiting the vocabulary
+size.
 
 
-### 2.d. Tokenisation des mots rares
+### 2.d. Tokenization of rare words
 
-Phrase étudiée :
+Sentence under study:
 
 > GPT models use BPE tokenization to process unusual words like antidisestablishmentarianism.
 
-Résultats :
+Results:
 
 ```text
 Tokens: ['G', 'PT', 'Ġmodels', 'Ġuse', 'ĠB', 'PE', 'Ġtoken',
@@ -159,7 +159,7 @@ Number of sub-tokens: 5
 Reconstruction successful: True
 ```
 
-| Sous-token | ID |
+| Sub-token | ID |
 |---|---:|
 | Ġant | 1885 |
 | idis | 29207 |
@@ -167,23 +167,22 @@ Reconstruction successful: True
 | arian | 3699 |
 | ism | 1042 |
 
-Le mot antidisestablishmentarianism est décomposé en cinq
-sous-tokens. Le BPE permet de représenter ce mot rare sans
-avoir besoin de l'inclure entièrement dans le vocabulaire.
-Il réutilise des fragments appris pendant la construction
-du tokenizer, comme establishment et ism.
+The word antidisestablishmentarianism is split into five
+sub-tokens. BPE represents this rare word without requiring
+it to appear as a whole in the vocabulary. It reuses fragments
+learned during the construction of the tokenizer, such as
+establishment and ism.
 
-Cette approche permet de limiter la taille du vocabulaire
-tout en conservant la capacité de représenter des mots
-rares ou inconnus. Le décodage reconstruit correctement
-le mot original.
+This approach limits the vocabulary size while retaining
+the ability to represent rare or unknown words.
+Decoding successfully reconstructs the original word.
 
 
-## Exercice 3 
+## Exercise 3 
 
-### 3.a. Extraction des encodages positionnels
+### 3.a. Extraction of positional embeddings
 
-Résultats de l'exécution :
+Execution results:
 
 ```text
 Model: gpt2
@@ -197,118 +196,116 @@ Position embedding parameters: 786432
 Device: cpu
 ```
 
-La matrice des encodages positionnels possède 1024 lignes
-et 768 colonnes. Chaque ligne représente une position
-dans la séquence et chaque colonne correspond à une
-composante du vecteur associé à cette position.
+The positional embedding matrix has 1024 rows and
+768 columns. Each row represents a position in the
+sequence, and each column corresponds to a component
+of the vector associated with that position.
 
-Ces vecteurs sont appris pendant le pré-entraînement
-du modèle. Ils sont ajoutés aux embeddings des tokens
-afin d'intégrer l'information relative à leur position.
+These vectors are learned during model pre-training.
+They are added to the token embeddings to incorporate
+information about their positions.
 
-Le paramètre n_positions indique la longueur maximale
-du contexte de GPT-2, soit 1024 tokens. Dans une génération
-autorégressive standard, le prompt et les nouveaux tokens
-doivent respecter cette limite.
+The n_positions parameter specifies the maximum context
+length of GPT-2, which is 1024 tokens. In standard
+autoregressive generation, the prompt and newly generated
+tokens must remain within this limit.
 
-La matrice contient 1024 × 768 = 786432 paramètres appris.
+The matrix contains 1024 × 768 = 786432 learned parameters.
 
-L'extraction est réalisée sur CPU car cette opération
-ne nécessite pas de calcul intensif.
+Extraction is performed on the CPU because this operation
+does not require intensive computation.
 
 
-### 3.b. Visualisation des 50 premières positions
+### 3.b. Visualization of the first 50 positions
 
-Une PCA est appliquée aux 50 premiers vecteurs
-positionnels afin de réduire leur dimension de 768 à 2.
+PCA is applied to the first 50 positional vectors
+to reduce their dimensionality from 768 to 2.
 
-Résultats :
+Results:
 
-| Indicateur | Valeur |
+| Metric | Value |
 |---|---:|
-| Dimension initiale | (50, 768) |
-| Dimension après PCA | (50, 2) |
-| Variance expliquée PCA 1 | 51.2715 % |
-| Variance expliquée PCA 2 | 34.0806 % |
-| Variance totale expliquée | 85.3520 % |
+| Original dimensions | (50, 768) |
+| Dimensions after PCA | (50, 2) |
+| Variance explained by PC1 | 51.2715 % |
+| Variance explained by PC2 | 34.0806 % |
+| Total explained variance | 85.3520 % |
 
-![PCA des 50 premières positions](img/positions_50.png)
+![PCA of the first 50 positions](img/positions_50.png)
 
-[Visualisation interactive](positions_50.html)
+[Interactive visualization](positions_50.html)
 
-La position 0 est nettement isolée du reste des points.
-Les positions 1 à 49 suivent une trajectoire courbe
-et relativement continue. Les positions consécutives
-sont généralement proches dans l'espace projeté.
-Les dernières positions apparaissent plus rapprochées.
+Position 0 is clearly separated from the other points.
+Positions 1 to 49 follow a curved and relatively continuous
+trajectory. Consecutive positions are generally close
+to one another in the projected space.
+The final positions appear more closely spaced.
 
-La position 0 pourrait posséder une représentation
-particulière liée au début du contexte.
+Position 0 may have a distinctive representation
+associated with the beginning of the context.
 
-La PCA permet de visualiser en deux dimensions des
-vecteurs initialement composés de 768 valeurs.
-Les deux premières composantes conservent environ
-85.35 % de la variance des données étudiées.
+PCA makes it possible to visualize vectors originally
+composed of 768 values in two dimensions.
+The first two components retain approximately
+85.35% of the variance in the data under study.
 
-### 3.c. Visualisation des 200 premières positions
+### 3.c. Visualization of the first 200 positions
 
-Résultats :
+Results:
 
-| Indicateur | Valeur |
+| Metric | Value |
 |---|---:|
-| Dimension initiale | (200, 768) |
-| Dimension après PCA | (200, 2) |
-| Variance expliquée PCA 1 | 53.4850 % |
-| Variance expliquée PCA 2 | 29.0663 % |
-| Variance totale expliquée | 82.5513 % |
+| Original dimensions | (200, 768) |
+| Dimensions after PCA | (200, 2) |
+| Variance explained by PC1 | 53.4850 % |
+| Variance explained by PC2 | 29.0663 % |
+| Total explained variance | 82.5513 % |
 
-![PCA des 200 premières positions](img/positions_200.png)
+![PCA of the first 200 positions](img/positions_200.png)
 
-[Visualisation interactive](positions_200.html)
+[Interactive visualization](positions_200.html)
 
-Les 200 positions forment une trajectoire incurvée,
-proche d'une ellipse ouverte. La progression des
-couleurs suit l'ordre des positions, ce qui met en
-évidence une organisation régulière des embeddings.
+The 200 positions form a curved trajectory resembling
+an open ellipse. The color progression follows the
+order of the positions, highlighting a regular
+organization of the embeddings.
 
-Les positions 0 et 1 présentent un comportement
-particulier par rapport à la trajectoire principale.
-Les positions élevées apparaissent plus rapprochées
-dans la projection.
+Positions 0 and 1 exhibit distinctive behavior relative
+to the main trajectory. Positions with higher indices
+appear more closely spaced in the projection.
 
-#### Comparaison des deux visualisations
+#### Comparison of the two visualizations
 
-| Nombre de positions | PCA 1 | PCA 2 | Variance totale |
+| Number of positions | PCA 1 | PCA 2 | Total variance |
 |---|---:|---:|---:|
 | 50 | 51.2715 % | 34.0806 % | 85.3520 % |
 | 200 | 53.4850 % | 29.0663 % | 82.5513 % |
 
-Avec 200 positions, la structure globale devient
-plus visible. La variance totale expliquée diminue
-légèrement de 2.80 points de pourcentage.
+With 200 positions, the overall structure becomes
+more visible. The total explained variance decreases
+slightly by 2.80 percentage points.
 
-Ces observations suggèrent que GPT-2 apprend une
-représentation structurée et progressive des positions.
-Les positions voisines tendent à avoir des représentations
-proches dans l'espace projeté, ce qui pourrait faciliter
-l'exploitation de l'ordre des tokens.
+These observations suggest that GPT-2 learns a structured
+and gradual representation of positions. Neighboring
+positions tend to have similar representations in the
+projected space, which could help the model use token order.
 
-Cependant, les deux PCA sont ajustées indépendamment.
-Leurs coordonnées ne sont donc pas directement comparables.
-Cette visualisation ne suffit pas non plus à démontrer
-une représentation périodique ou une relation exacte
-entre distance géométrique et distance positionnelle.
+However, the two PCA models are fitted independently.
+Their coordinates are therefore not directly comparable.
+This visualization is also insufficient to establish
+periodicity or an exact relationship between geometric
+distance and positional distance.
 
 
-## Exercice 4
+## Exercise 4
 
-### 4.a. Probabilités conditionnelles
+### 4.a. Conditional probabilities
 
-Phrase étudiée :
+Sentence under study:
 
 > Artificial intelligence is fascinating.
 
-L'inférence est réalisée sur le GPU NVIDIA L4.
+Inference is performed on the NVIDIA L4 GPU.
 
 ```text
 Tokens: ['Art', 'ificial', 'Ġintelligence', 'Ġis', 'Ġfascinating', '.']
@@ -317,7 +314,7 @@ Number of tokens: 6
 Logits shape: torch.Size([1, 6, 50257])
 ```
 
-| Position | Token décodé | ID | Probabilité |
+| Position | Decoded token | ID | Probability |
 |---:|---|---:|---:|
 | 1 | ificial | 9542 | 1.919736e-05 |
 | 2 | intelligence | 4430 | 1.504510e-01 |
@@ -325,29 +322,29 @@ Logits shape: torch.Size([1, 6, 50257])
 | 4 | fascinating | 13899 | 6.504257e-04 |
 | 5 | . | 13 | 1.773296e-01 |
 
-GPT-2 est un modèle autorégressif. Les logits produits
-à la position t-1 représentent la distribution du
-prochain token, conditionnée par les tokens précédents.
+GPT-2 is an autoregressive model. The logits produced
+at position t-1 represent the distribution of the next
+token, conditioned on the preceding tokens.
 
-Pour calculer la probabilité du token situé à la
-position t, nous utilisons donc les logits de la
-position t-1 et sélectionnons son identifiant.
+To calculate the probability of the token at position t,
+we therefore use the logits from position t-1 and select
+the corresponding token ID.
 
-Le premier token sert de contexte initial et sa
-probabilité n'est pas calculée dans cette expérience.
+The first token serves as the initial context, and its
+probability is not calculated in this experiment.
 
-Le token ificial possède une probabilité particulièrement
-faible, car le contexte initial Art est ambigu.
-Le token fascinating possède également une faible
-probabilité parmi les nombreuses continuations possibles.
+The token ificial has a particularly low probability
+because the initial context Art is ambiguous.
+The token fascinating also has a low probability among
+the many possible continuations.
 
-La somme des probabilités sur le vocabulaire est égale
-à 1, ce qui confirme la normalisation par Softmax.
+The sum of the probabilities across the vocabulary is 1,
+which confirms normalization by the softmax function.
 
 
-### 4.b. Log-probabilité et perplexité
+### 4.b. Log-probability and perplexity
 
-Résultats de l'exécution :
+Execution results:
 
 ```text
 Number of predicted tokens: 5
@@ -359,53 +356,50 @@ Perplexity from model loss: 108.960111
 Verification successful: True
 ```
 
-La log-probabilité totale correspond à la somme des
-logarithmes naturels des probabilités conditionnelles
-des tokens observés. L'utilisation de log_softmax permet
-d'éviter les problèmes numériques liés à la multiplication
-de probabilités très faibles.
+The total log-probability is the sum of the natural
+logarithms of the conditional probabilities of the
+observed tokens. Using log_softmax avoids numerical
+issues associated with multiplying very small probabilities.
 
-La perplexité est obtenue en calculant l'exponentielle
-de la log-vraisemblance négative moyenne.
+Perplexity is obtained by taking the exponential
+of the mean negative log-likelihood.
 
-Une faible perplexité indique que les tokens de la
-séquence sont relativement prévisibles pour le modèle.
-Une perplexité élevée traduit une plus grande difficulté
-à prédire les tokens effectivement observés.
+Low perplexity indicates that the tokens in the sequence
+are relatively predictable for the model. High perplexity
+indicates greater difficulty in predicting the tokens
+actually observed.
 
-La comparaison avec la fonction de perte interne de
-GPT-2 confirme la validité de notre implémentation.
+The comparison with GPT-2's internal loss function
+confirms the validity of our implementation.
 
-### 4.c. Comparaison des phrases anglaises
+### 4.c. Comparison of English sentences
 
-| Phrase | Tokens | Log-probabilité | Perplexité |
+| Phrase | Tokens | Log-probability | Perplexity |
 |---|---:|---:|---:|
 | Artificial intelligence is fascinating. | 6 | -23.454909 | 108.960106 |
 | Artificial fascinating intelligence is. | 6 | -42.164625 | 4595.923682 |
 
-La phrase grammaticalement incorrecte présente une
-perplexité environ 42.18 fois supérieure à celle de
-la phrase correcte.
+The grammatically incorrect sentence has a perplexity
+approximately 42.18 times that of the correct sentence.
 
-Les deux phrases contiennent les mêmes tokens, mais
-leur ordre est différent. GPT-2 attribue une probabilité
-plus élevée aux séquences respectant les régularités
-syntaxiques et linguistiques apprises pendant son
-pré-entraînement.
+Both sentences contain the same tokens, but in a different
+order. GPT-2 assigns a higher probability to sequences
+that follow the syntactic and linguistic patterns learned
+during pre-training.
 
-Le modèle est donc sensible à l'ordre des tokens et
-au contexte, et non uniquement à leur présence.
+The model is therefore sensitive to token order and
+context, not merely to the presence of individual tokens.
 
-Cependant, la perplexité ne constitue pas à elle seule
-une mesure absolue de la grammaticalité.
+However, perplexity alone is not an absolute measure
+of grammaticality.
 
-### 4.d. Comparaison avec une phrase française
+### 4.d. Comparison with a French sentence
 
-Phrase étudiée :
+Sentence under study:
 
 > L'intelligence artificielle est fascinante.
 
-Résultats :
+Results:
 
 ```text
 Number of tokens: 11
@@ -413,31 +407,28 @@ Log-probability: -59.481446
 Perplexity: 383.041984
 ```
 
-La perplexité de la phrase française est environ
-3.52 fois supérieure à celle de la phrase anglaise
-correcte, mais reste inférieure à celle de la phrase
-anglaise incorrecte.
+The perplexity of the French sentence is approximately
+3.52 times that of the correct English sentence, but
+remains lower than that of the incorrect English sentence.
 
-Cette différence peut notamment s'expliquer par la
-prédominance de l'anglais dans les données utilisées
-pour entraîner GPT-2.
+This difference may be explained, in particular, by
+the predominance of English in the data used to train GPT-2.
 
-Le tokenizer découpe également davantage les mots
-français. La phrase française contient 11 tokens,
-contre 6 pour son équivalent anglais.
+The tokenizer also splits French words into more fragments.
+The French sentence contains 11 tokens, compared with
+6 for its English equivalent.
 
-Les résultats suggèrent une meilleure modélisation
-de l'anglais. Toutefois, la comparaison entre langues
-doit rester prudente, car leur segmentation en tokens
-est différente.
+The results suggest that English is modeled more effectively.
+However, comparisons between languages should be made
+with caution because their tokenization differs.
 
-### 4.e. Prédiction du prochain token
+### 4.e. Next-token prediction
 
-Préfixe utilisé :
+Prefix used:
 
 > Artificial intelligence is
 
-| Rang | Token décodé | ID | Probabilité |
+| Rank | Decoded token | ID | Probability |
 |---:|---|---:|---:|
 | 1 | ' a' | 257 | 0.1204496 |
 | 2 | ' the' | 262 | 0.05254029 |
@@ -450,49 +441,49 @@ Préfixe utilisé :
 | 9 | ' becoming' | 5033 | 0.01606183 |
 | 10 | ' just' | 655 | 0.01422098 |
 
-La proposition la plus probable est le token ' a',
-avec une probabilité d'environ 12.04 %.
+The most probable candidate is the token ' a',
+with a probability of approximately 12.04%.
 
-Les dix propositions sont cohérentes avec le contexte
-et permettent plusieurs continuations grammaticalement
-plausibles. Tous ces tokens contiennent un espace initial.
-Aucun des dix candidats n'est uniquement un espace ou
-un signe de ponctuation.
+The ten candidates are consistent with the context and
+allow several grammatically plausible continuations.
+All of these tokens contain a leading space.
+None of the ten candidates consists solely of a space
+or a punctuation mark.
 
-La probabilité cumulée des dix premiers tokens est
-de 35.292 %. Le reste de la masse de probabilité est
-réparti entre les autres tokens du vocabulaire.
+The cumulative probability of the top ten tokens is
+35.292%. The remaining probability mass is distributed
+among the other tokens in the vocabulary.
 
 
-## Exercice 5 
+## Exercise 5 
 
-### 5.a. Initialisation et reproductibilité
+### 5.a. Initialization and reproducibility
 
-Le modèle GPT-2 est chargé sur le GPU NVIDIA L4.
-Le seed de référence est fixé à 42 avec torch.manual_seed
-et torch.cuda.manual_seed_all.
+The GPT-2 model is loaded onto the NVIDIA L4 GPU.
+The reference seed is set to 42 using torch.manual_seed
+and torch.cuda.manual_seed_all.
 
-Le seed permet de contrôler les opérations aléatoires,
-notamment lors de la génération par sampling, afin
-d'améliorer la reproductibilité des expériences.
+The seed controls random operations, particularly during
+sampling-based generation, to improve the reproducibility
+of the experiments.
 
-Prompt utilisé :
+Prompt used:
 
 > The future of artificial intelligence is
 
-Le prompt contient 6 tokens.
+The prompt contains 6 tokens.
 
 ### 5.b. Greedy Decoding
 
-Paramètres :
+Parameters:
 
-| Paramètre | Valeur |
+| Parameter | Value |
 |---|---|
 | max_length | 50 |
 | do_sample | False |
 | num_beams | 1 |
 
-Texte généré :
+Generated text:
 
 ```text
 The future of artificial intelligence is uncertain.
@@ -500,7 +491,7 @@ The future of artificial intelligence is uncertain.
 "We're not sure what the future will look like," said Dr. Michael S. Schoenfeld, a professor of computer science at the University of California, Berkeley. "But we're not
 ```
 
-| Exécution | Temps (s) | Nombre total de tokens |
+| Run | Time (s) | Total number of tokens |
 |---|---:|---:|
 | 1 | 2.9763 | 50 |
 | 2 | 0.1940 | 50 |
@@ -510,28 +501,28 @@ The future of artificial intelligence is uncertain.
 All three generations identical: True
 ```
 
-Les trois générations produisent exactement le même texte.
-Le Greedy Decoding sélectionne systématiquement le token
-le plus probable à chaque étape, sans tirage aléatoire.
-Cette méthode est donc déterministe dans notre expérience.
+All three generations produce exactly the same text.
+Greedy decoding consistently selects the most probable
+token at each step, without random sampling.
+This method is therefore deterministic in our experiment.
 
-La première exécution est plus lente, probablement en
-raison des coûts d'initialisation des opérations CUDA.
-Les deux suivantes prennent en moyenne 0.1939 seconde.
+The first run is slower, probably due to the initialization
+overhead of CUDA operations. The next two runs take
+an average of 0.1939 seconds.
 
-Le texte est grammaticalement cohérent, mais sa dernière
-phrase est incomplète à cause de la limite de 50 tokens.
-Les informations générées ne sont pas nécessairement
-factuellement exactes.
+The text is grammatically coherent, but its final sentence
+is incomplete because of the 50-token limit.
+The generated information is not necessarily factually
+accurate.
 
-![Exécution du Greedy Decoding](img/greedy_5b.png)
+![Greedy decoding output](img/greedy_5b.png)
 
 
-### 5.c. Génération par Sampling
+### 5.c. Generation using sampling
 
-Paramètres expérimentaux :
+Experimental parameters:
 
-| Paramètre | Valeur |
+| Parameter | Value |
 |---|---|
 | max_length | 50 |
 | do_sample | True |
@@ -540,7 +531,7 @@ Paramètres expérimentaux :
 | top_p | 0.95 |
 | Seeds | 1, 2, 3, 4, 5 |
 
-#### Résultat avec le seed 1
+#### Result with seed 1
 
 ```text
 The future of artificial intelligence is uncertain and it's important to keep in mind that AI may not always be the best solution for the human race.
@@ -548,13 +539,13 @@ The future of artificial intelligence is uncertain and it's important to keep in
 The question is, what happens when you have more and more of the "better" AI that
 ```
 
-#### Résultat avec le seed 3
+#### Result with seed 3
 
 ```text
 The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
 ```
 
-#### Résultat avec le seed 4
+#### Result with seed 4
 
 ```text
 The future of artificial intelligence is still in its early days, but AI has already figured out how to do the same thing to humans. For example, we can create intelligent robots that can read the human heart.
@@ -562,9 +553,9 @@ The future of artificial intelligence is still in its early days, but AI has alr
 But there are still a lot
 ```
 
-#### Synthèse des générations
+#### Generation summary
 
-| Seed | Nombre total de tokens | Temps (s) |
+| Seed | Total number of tokens | Time (s) |
 |---:|---:|---:|
 | 1 | 50 | 0.9133 |
 | 2 | 50 | 0.2008 |
@@ -572,69 +563,67 @@ But there are still a lot
 | 4 | 50 | 0.2011 |
 | 5 | 50 | 0.2014 |
 
-Les cinq générations produisent cinq textes distincts.
-Contrairement au Greedy Decoding, le Sampling sélectionne
-les tokens par tirage aléatoire selon une distribution
-de probabilités filtrée.
+The five generations produce five distinct texts.
+Unlike greedy decoding, sampling randomly selects tokens
+according to a filtered probability distribution.
 
-La température de 0.7 favorise les tokens les plus
-probables tout en conservant une certaine diversité.
-Top-k limite les candidats aux 50 tokens les plus
-probables. Top-p applique un filtrage supplémentaire
-selon un seuil de probabilité cumulée de 0.95.
+A temperature of 0.7 favors the most probable tokens
+while retaining some diversity. Top-k limits the
+candidates to the 50 most probable tokens. Top-p applies
+additional filtering based on a cumulative probability
+threshold of 0.95.
 
-Les textes obtenus présentent des thèmes et des
-structures différents, avec une cohérence variable.
+The generated texts feature different themes and
+structures, with varying degrees of coherence.
 
-Le seed 3 présente une répétition importante :
+The output for seed 3 contains a significant repetition:
 "it is not possible to design AI that is highly intelligent".
 
-Le Sampling améliore donc la diversité, mais ne garantit
-ni l'absence de répétitions ni l'exactitude factuelle.
+Sampling therefore improves diversity but guarantees
+neither the absence of repetition nor factual accuracy.
 
 
-### 5.d. Influence de la pénalité de répétition
+### 5.d. Effect of the repetition penalty
 
-Les deux générations utilisent les mêmes paramètres :
-seed 3, température 0.7, top-k 50, top-p 0.95
-et une longueur maximale de 50 tokens.
+Both generations use the same parameters:
+seed 3, temperature 0.7, top-k 50, top-p 0.95,
+and a maximum length of 50 tokens.
 
-#### Sans pénalité (repetition_penalty = 1.0)
+#### Without penalty (repetition_penalty = 1.0)
 
 ```text
 The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
 ```
 
-#### Avec pénalité (repetition_penalty = 2.0)
+#### With penalty (repetition_penalty = 2.0)
 
 ```text
 The future of artificial intelligence is not certain until it becomes a reality. The problem lies in the ability to solve problems that cannot be solved by computers alone, as well - which means we need more and better machines on our hands for things like data processing
 ```
 
-| Pénalité | Temps (s) | Tokens |
+| Penalty | Time (s) | Tokens |
 |---:|---:|---:|
 | 1.0 | 0.2044 | 50 |
 | 2.0 | 0.2405 | 50 |
 
-Sans pénalité, le modèle répète une proposition entière.
-Avec une pénalité de 2.0, cette répétition disparaît
-et le texte développe une nouvelle idée.
+Without a penalty, the model repeats an entire clause.
+With a penalty of 2.0, this repetition disappears
+and the text develops a new idea.
 
-La pénalité réduit les scores des tokens déjà présents
-dans la séquence. Elle favorise ainsi de nouvelles
-continuations.
+The penalty reduces the scores of tokens already present
+in the sequence, thereby encouraging new continuations.
 
-Cependant, une pénalité trop élevée peut également
-empêcher certaines répétitions nécessaires à la
-cohérence grammaticale. Elle ne garantit donc pas
-systématiquement une meilleure qualité du texte.
+However, an excessively high penalty may also prevent
+some repetitions required for grammatical coherence.
+It therefore does not consistently guarantee higher
+text quality.
 
-### 5.e. Influence de la température
+### 5.e. Effect of temperature
 
-Les expériences utilisent le seed 3, top-k=50,
-top-p=0.95 et une pénalité de répétition égale à 1.0.
+The experiments use seed 3, top-k=50, top-p=0.95,
+and a repetition penalty of 1.0.
 
-#### Température = 0.1
+#### Temperature = 0.1
 
 ```text
 The future of artificial intelligence is uncertain, but it is a promising one.
@@ -642,52 +631,52 @@ The future of artificial intelligence is uncertain, but it is a promising one.
 "We're going to see a lot of new things coming out of the AI revolution," said Michael S. Schmidt, a professor of computer science at the University of
 ```
 
-#### Température = 0.7
+#### Temperature = 0.7
 
 ```text
 The future of artificial intelligence is not certain until it becomes a reality. The problem is not that it is not possible to design AI that is highly intelligent, but that it is not possible to design AI that is highly intelligent. We will be moving toward
 ```
 
-#### Température = 2.0
+#### Temperature = 2.0
 
 ```text
 The future of artificial intelligence is very real", says the mathematician. But, when it is combined with machine-learning machine interaction, that "will be much too much - it isn't the technology for which machines and intelligent robots come from; those tools
 ```
 
-| Température | Temps (s) | Observation |
+| Temperature | Time (s) | Observation |
 |---:|---:|---|
-| 0.1 | 0.2024 | Texte relativement cohérent |
-| 0.7 | 0.2016 | Répétition d'une proposition |
-| 2.0 | 0.2007 | Cohérence syntaxique dégradée |
+| 0.1 | 0.2024 | Relatively coherent text |
+| 0.7 | 0.2016 | Repetition of a clause |
+| 2.0 | 0.2007 | Reduced syntactic coherence |
 
-Une faible température concentre la distribution
-sur les tokens les plus probables. La génération
-se rapproche alors du Greedy Decoding.
+A low temperature concentrates the distribution around
+the most probable tokens. Generation then approaches
+the behavior of greedy decoding.
 
-Une température élevée rend la distribution moins
-concentrée et favorise la sélection de tokens
-moins probables.
+A high temperature makes the distribution less
+concentrated and encourages the selection of less
+probable tokens.
 
-Dans notre expérience, la température de 2.0 produit
-des constructions moins naturelles et une ponctuation
-moins cohérente.
+In our experiment, a temperature of 2.0 produces
+less natural constructions and less consistent
+punctuation.
 
-Ces résultats illustrent le compromis entre diversité
-et cohérence. Une température intermédiaire ne garantit
-toutefois pas l'absence de répétitions.
+These results illustrate the trade-off between diversity
+and coherence. However, an intermediate temperature
+does not guarantee the absence of repetition.
 
-### 5.f. Génération avec Beam Search
+### 5.f. Generation using beam search
 
-Paramètres :
+Parameters:
 
-| Paramètre | Valeur |
+| Parameter | Value |
 |---|---|
 | max_length | 50 |
 | num_beams | 5 |
 | do_sample | False |
 | early_stopping | True |
 
-Texte généré :
+Generated text:
 
 ```text
 The future of artificial intelligence is in the hands of the next generation of scientists and engineers.
@@ -697,57 +686,55 @@ The future of artificial intelligence is in the hands of the next generation of 
 The future of artificial intelligence is in the hands of
 ```
 
-Le Beam Search conserve plusieurs séquences candidates
-à chaque étape de génération afin de rechercher une
-continuation ayant un meilleur score global.
+Beam search retains several candidate sequences at each
+generation step to find a continuation with a better
+overall score.
 
-Contrairement au Greedy Decoding, il ne se limite pas
-au meilleur choix local. Contrairement au Sampling,
-il ne repose pas sur un tirage aléatoire.
+Unlike greedy decoding, it is not limited to the best
+local choice. Unlike sampling, it does not rely on
+random draws.
 
-Dans notre expérience, le Beam Search produit une
-répétition importante d'une phrase entière.
+In our experiment, beam search produces substantial
+repetition of an entire sentence.
 
-Ce résultat montre qu'un score élevé selon le modèle
-ne garantit pas nécessairement une meilleure qualité
-rédactionnelle. Le Sampling produit des continuations
-plus variées, tandis que le Greedy Decoding est moins
-répétitif dans cet exemple.
+This result shows that a high model score does not
+necessarily guarantee better writing quality. Sampling
+produces more varied continuations, whereas greedy
+decoding is less repetitive in this example.
 
-### 5.g. Influence du nombre de beams sur les performances
+### 5.g. Effect of the number of beams on performance
 
-Les expériences sont réalisées sur un GPU NVIDIA L4.
+The experiments are conducted on an NVIDIA L4 GPU.
 
-Pour chaque configuration, une génération d'échauffement
-est effectuée avant trois générations chronométrées.
-Le temps moyen et l'écart-type sont ensuite calculés.
+For each configuration, a warm-up generation is performed
+before three timed generations. The mean generation time
+and standard deviation are then calculated.
 
-Toutes les générations atteignent 50 tokens,
-dont 6 tokens appartenant au prompt initial.
+All generations reach 50 tokens, including the 6 tokens
+from the initial prompt.
 
-| Beams | Temps moyen (s) | Écart-type (s) | Ralentissement |
+| Beams | Mean time (s) | Standard deviation (s) | Slowdown |
 |---:|---:|---:|---:|
 | 1 | 0.1918 | 0.0014 | 1.00x |
 | 5 | 0.2226 | 0.0001 | 1.16x |
 | 10 | 0.2295 | 0.0002 | 1.20x |
 | 20 | 0.2366 | 0.0003 | 1.23x |
 
-Le temps de génération augmente avec le nombre de
-beams, car davantage de séquences candidates doivent
-être évaluées et comparées à chaque étape.
+Generation time increases with the number of beams
+because more candidate sequences must be evaluated
+and compared at each step.
 
-Avec 20 beams, le temps moyen augmente d'environ
-23.4 % par rapport au Greedy Decoding.
+With 20 beams, the mean generation time increases by
+approximately 23.4% compared with greedy decoding.
 
-Cette augmentation reste modérée, probablement grâce
-au traitement parallèle des candidats sur le GPU.
+This increase remains moderate, probably due to the
+parallel processing of candidates on the GPU.
 
-Les configurations à 5, 10 et 20 beams produisent
-exactement le même texte. Dans cette expérience,
-augmenter le nombre de beams n'améliore donc pas
-la qualité de la génération.
+The configurations with 5, 10, and 20 beams produce
+exactly the same text. In this experiment, increasing
+the number of beams therefore does not improve the
+quality of the generated text.
 
-Ces mesures dépendent du matériel utilisé, du modèle,
-de la longueur des séquences et des paramètres
-de génération.
+These measurements depend on the hardware, the model,
+the sequence length, and the generation parameters.
 
