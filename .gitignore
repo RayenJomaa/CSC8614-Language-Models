@@ -1,0 +1,16 @@
+
+# TP2 - Training data and model weights
+TP2/gpt2_weights/
+TP2/sms_spam_collection/
+TP2/sms_spam_collection.zip
+TP2/train.csv
+TP2/test.csv
+TP2/checkpoints/
+TP2/logs/
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+
+# TP2 - Original notebook backup
+TP2/lab_notebook_original.ipynb
