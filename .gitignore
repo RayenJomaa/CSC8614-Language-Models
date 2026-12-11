@@ -24,3 +24,14 @@ TP3/test.csv
 TP3/checkpoints/
 TP3/logs/
 TP3/lab_notebook_original.ipynb
+
+# TP4 - Private documents and generated files
+TP4/data/
+TP4/chroma_db/
+TP4/.venv/
+TP4/logs/
+TP4/ollama.log
+/ollama.log
+
+# Local configuration
+TP4/.env
